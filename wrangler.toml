@@ -1,0 +1,31 @@
+name = "ashgabat-events-bot"
+main = "src/index.ts"
+compatibility_date = "2026-11-29"
+# Public URL: https://ashgabat-events-bot.<your-subdomain>.workers.dev
+workers_dev = true
+# No per-version preview URLs: /setup must only ever point Telegram at the main URL.
+preview_urls = false
+
+[observability]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ashgabat-events-bot"
+database_id = "REPLACE_WITH_ID_FROM_wrangler_d1_create"
+migrations_dir = "migrations"
+
+[triggers]
+# UTC: 04:00–06:55 = 09:00–11:55 Asia/Ashgabat (UTC+5).
+crons = ["*/5 4-6 * * *"]
+
+[vars]
+# Public events feed; www avoids the apex redirect.
+FEED_URL = "https://www.ashgabatevents.com/api/public/v1/events"
+# Optional channel: -100… or @channel_name; empty disables channel posts.
+CHANNEL_ID = ""
+# Channel digest language: ru, tk or en.
+CHANNEL_LANG = "ru"
+# Maximum digest send attempts per tick (1–40, including the channel).
+DIGEST_BATCH = "30"
+# BOT_TOKEN is a secret: configure only with wrangler secret put BOT_TOKEN.
