@@ -23,7 +23,7 @@ crons = ["*/5 4-6 * * *"]
 # Public events feed; www avoids the apex redirect.
 FEED_URL = "https://www.ashgabatevents.com/api/public/v1/events"
 # Optional channel: -100… or @channel_name; empty disables channel posts.
-CHANNEL_ID = ""
+CHANNEL_ID = "@ashgabat_events"
 # Channel digest language: ru, tk or en.
 CHANNEL_LANG = "ru"
 # Maximum digest send attempts per tick (1–40, including the channel).
