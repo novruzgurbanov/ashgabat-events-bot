@@ -12,7 +12,7 @@ enabled = true
 [[d1_databases]]
 binding = "DB"
 database_name = "ashgabat-events-bot"
-database_id = "REPLACE_WITH_ID_FROM_wrangler_d1_create"
+database_id = "0c802e91-8ddc-43e7-942d-7ba4cee014b1"
 migrations_dir = "migrations"
 
 [triggers]
